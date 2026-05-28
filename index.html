@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CI-77 AMETEL, S.A. — Preparación de Sesión</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul-st: #1a3a5c;
+    --azul-medio: #2d6a9f;
+    --rojo-st: #c0392b;
+    --oro: #b8860b;
+    --gris-oscuro: #2c2c2c;
+    --gris-medio: #5a5a5a;
+    --gris-claro: #f4f4f2;
+    --blanco: #ffffff;
+    --borde: #d0d0cc;
+    --sombra: rgba(26,58,92,0.10);
+    --tab-activo: #1a3a5c;
+    --acento: #2d6a9f;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: #f0efe9;
+    color: var(--gris-oscuro);
+    min-height: 100vh;
+  }
+
+  /* CABECERA */
+  header {
+    background: var(--azul-st);
+    color: var(--blanco);
+    padding: 28px 40px 22px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 4px solid var(--rojo-st);
+  }
+  .header-left .prog {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #a8c4e0;
+    margin-bottom: 6px;
+  }
+  .header-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--blanco);
+  }
+  .header-left h1 span { color: #f0c040; }
+  .header-right {
+    text-align: right;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.82rem;
+    color: #a8c4e0;
+    line-height: 1.7;
+  }
+  .header-right strong { color: var(--blanco); display: block; font-size: 0.88rem; }
+
+  /* TABS */
+  .tabs-wrap {
+    background: var(--azul-st);
+    padding: 0 40px;
+    display: flex;
+    gap: 2px;
+    border-bottom: 3px solid var(--borde);
+  }
+  .tab-btn {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 12px 20px 10px;
+    background: transparent;
+    border: none;
+    color: #8ab0d0;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--blanco); }
+  .tab-btn.active {
+    color: var(--blanco);
+    border-bottom-color: #f0c040;
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* CONTENIDO */
+  .content-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 40px 60px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* TARJETAS Y SECCIONES */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--azul-st);
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--rojo-st);
+  }
+  .section-intro {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    color: var(--gris-medio);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px var(--sombra);
+  }
+  .card-title {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--rojo-st);
+    margin-bottom: 10px;
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--azul-st);
+    margin-bottom: 10px;
+  }
+  .card p, .card li {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--gris-oscuro);
+  }
+  .card ul, .card ol {
+    padding-left: 1.4em;
+    margin-top: 6px;
+  }
+  .card li { margin-bottom: 5px; }
+  .card li strong { color: var(--azul-st); }
+
+  /* GRIDS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 780px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    header { padding: 20px 20px 16px; flex-direction: column; align-items: flex-start; }
+    .tabs-wrap { padding: 0 10px; overflow-x: auto; }
+    .content-wrap { padding: 24px 16px 40px; }
+  }
+
+  /* HIGHLIGHT BOXES */
+  .highlight {
+    background: #eef4fa;
+    border-left: 4px solid var(--azul-medio);
+    padding: 14px 18px;
+    border-radius: 0 4px 4px 0;
+    margin: 14px 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .highlight-red {
+    background: #fdf3f2;
+    border-left: 4px solid var(--rojo-st);
+  }
+  .highlight-gold {
+    background: #fdf8ec;
+    border-left: 4px solid var(--oro);
+  }
+
+  /* TABLA */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin: 14px 0;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  th {
+    background: var(--azul-st);
+    color: var(--blanco);
+    padding: 9px 12px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--borde);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tr:nth-child(even) td { background: #f8f7f4; }
+  tr:hover td { background: #eef4fa; }
+
+  /* PREGUNTA DESTACADA */
+  .pregunta {
+    background: var(--azul-st);
+    color: var(--blanco);
+    padding: 16px 22px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    position: relative;
+  }
+  .pregunta::before {
+    content: '?';
+    position: absolute;
+    top: 14px; right: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-style: normal;
+    color: rgba(255,255,255,0.12);
+    line-height: 1;
+  }
+
+  /* KPI TABLE */
+  .kpi-cat {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    background: var(--azul-medio);
+    padding: 6px 12px;
+    margin: 20px 0 0;
+  }
+
+  /* ETIQUETA FASE */
+  .fase-tag {
+    display: inline-block;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  .fase-1 { background: #d6e8f7; color: var(--azul-st); }
+  .fase-2 { background: #fde8e6; color: var(--rojo-st); }
+
+  /* COLLAPSIBLES */
+  details {
+    border: 1px solid var(--borde);
+    border-radius: 5px;
+    margin-bottom: 10px;
+    background: var(--blanco);
+  }
+  details summary {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--azul-st);
+    padding: 12px 18px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details summary::after { content: '▸'; transition: transform 0.2s; }
+  details[open] summary::after { transform: rotate(90deg); }
+  details[open] summary { border-bottom: 1px solid var(--borde); }
+  .details-body {
+    padding: 14px 18px;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+  .details-body ul { padding-left: 1.3em; }
+  .details-body li { margin-bottom: 5px; }
+
+  /* NÚMERO GRANDE */
+  .stat-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .stat-box {
+    background: var(--azul-st);
+    color: var(--blanco);
+    border-radius: 6px;
+    padding: 14px 20px;
+    min-width: 140px;
+    flex: 1;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #f0c040;
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-box .lbl {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.73rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #a8c4e0;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.75rem;
+    color: #888;
+    padding: 22px 20px 30px;
+    border-top: 1px solid var(--borde);
+    margin-top: 20px;
+  }
+  footer strong { color: var(--azul-st); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="prog">San Telmo Business School · Programa El Gobierno de la Empresa, 2026</div>
+    <h1>CI-77 <span>AMETEL, S.A.</span></h1>
+  </div>
+  <div class="header-right">
+    <strong>Cuadro de Mando del Consejo</strong>
+    Nota técnica de referencia: CIN-13<br>
+    Hoja de preparación · Mayo 2026
+  </div>
+</header>
+
+<nav class="tabs-wrap" role="tablist">
+  <button class="tab-btn active" onclick="showTab('contexto',this)" role="tab">1. Contexto</button>
+  <button class="tab-btn" onclick="showTab('p1',this)" role="tab">2. Prioridades 2017–2024</button>
+  <button class="tab-btn" onclick="showTab('p2',this)" role="tab">3. Variables críticas</button>
+  <button class="tab-btn" onclick="showTab('p3',this)" role="tab">4. Cuadro de Mando</button>
+  <button class="tab-btn" onclick="showTab('p4',this)" role="tab">5. Dinámica del Consejo</button>
+  <button class="tab-btn" onclick="showTab('aprendizajes',this)" role="tab">6. Aprendizajes</button>
+</nav>
+
+<!-- ===== TAB 1: CONTEXTO ===== -->
+<div class="content-wrap">
+<div id="tab-contexto" class="tab-panel active">
+
+  <p class="section-intro" style="margin-bottom:22px;">Síntesis del caso y marco conceptual para orientar la preparación según la Hoja de Preparación y la nota CIN-13.</p>
+
+  <div class="section-title">Radiografía de AMETEL (mayo 2024)</div>
+  <p class="section-intro">Empresa familiar sevillana de instalaciones eléctricas y telecomunicaciones, segunda generación al mando, con un crecimiento explosivo que plantea un reto de gobierno mayúsculo.</p>
+
+  <div class="stat-row">
+    <div class="stat-box"><span class="num">111M€</span><span class="lbl">Facturación 2023</span></div>
+    <div class="stat-box"><span class="num">123M€</span><span class="lbl">Presupuesto 2024</span></div>
+    <div class="stat-box"><span class="num">+21,3%</span><span class="lbl">CAGR 8 años</span></div>
+    <div class="stat-box"><span class="num">1.091</span><span class="lbl">Personas (2023)</span></div>
+    <div class="stat-box"><span class="num">4%</span><span class="lbl">EBIT/ventas 2023</span></div>
+  </div>
+
+  <div class="grid-2" style="margin-top:20px;">
+    <div class="card">
+      <div class="card-title">El problema central</div>
+      <h3>Crecimiento rentable: el nuevo paradigma</h3>
+      <p>Entre 2015 y 2022 el foco estuvo en ganar volumen y presencia en el sector. A partir de 2023 el consejo establece un <strong>compromiso serio con la rentabilidad</strong>: seguir creciendo, pero de manera sostenible. El año 2021 (crecimiento +34% con resultado negativo) fue la señal de alarma.</p>
+      <div class="highlight-gold" style="margin-top:12px;">
+        <strong>Odilo:</strong> "Nuestro futuro pasa por impulsar tres claves: <strong>rentabilidad, competitividad y sostenibilidad a largo plazo</strong>."
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">El reto del Consejo</div>
+      <h3>De consejo "informativo" a "ejecutivo"</h3>
+      <p>El propio CEO diagnostica la evolución necesaria: el consejo ha pasado de <em>informativo</em> a <em>consultivo</em>, pero el objetivo es hacerlo verdaderamente <strong>ejecutivo</strong>, con más capacidad de anticipación y visión estratégica.</p>
+      <div class="highlight" style="margin-top:12px;">
+        Riesgos identificados: tendencia a bajar al detalle operativo, información que llega tarde, foco en el pasado ("lo que pasó") en lugar del futuro ("lo que queremos hacer que suceda").
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:28px;">Marco conceptual: CIN-13</div>
+  <p class="section-intro">La nota técnica establece tres funciones clave del Consejo y tres dimensiones del Cuadro de Mando.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Función 1</div>
+      <h3>Liderar y marcar el rumbo</h3>
+      <p>Visión a largo plazo, elección de negocios, impulso a la iniciativa del equipo directivo, definición de misión/valores. Foco en el <em>porqué</em> y en los <em>fines</em>.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Función 2</div>
+      <h3>Informarse y decidir</h3>
+      <p>Información pertinente y seleccionada. Evitar tanto el déficit como el <em>information overload</em>. Papel clave del presidente y el secretario en la convocatoria y el orden del día.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Función 3</div>
+      <h3>Supervisar y controlar</h3>
+      <p>Evaluar el pasado, tomar el pulso del presente y orientar el futuro. Requiere: información oportuna, juicio, capacidad de decisión e independencia de intereses.</p>
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top:8px;">
+    Las <strong>tres dimensiones del Cuadro de Mando</strong> (CIN-13): (1) Agenda/mapa de asuntos · (2) Herramientas de gobierno · (3) Procesos de gobierno.
+  </div>
+
+</div>
+
+<!-- ===== TAB 2: PRIORIDADES ===== -->
+<div id="tab-p1" class="tab-panel">
+
+  <div class="section-title">Pregunta 1: ¿Cómo cambian la agenda y las prioridades entre 2017–2022 y 2023–2027?</div>
+
+  <div class="pregunta">¿Cómo han cambiado la agenda y las prioridades del equipo directivo y del propio consejo de administración en el periodo 2017–2022, respecto del periodo 2023–2027 en el que está inmerso actualmente la compañía?</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="fase-tag fase-1">Periodo 2017–2022</span>
+      <h3>Fase de crecimiento e implantación</h3>
+      <ul>
+        <li><strong>Objetivo dominante:</strong> ganar volumen, masa crítica y presencia en el sector.</li>
+        <li><strong>Tres ejes del consejo:</strong> nuevos clientes, nuevas actividades, nuevas áreas geográficas.</li>
+        <li><strong>Consejo formalizado en 2017</strong> cuando la empresa facturaba solo 27M€. Papel fundamentalmente informativo y de validación.</li>
+        <li><strong>Agenda centrada en crecimiento:</strong> seguimiento presupuestario básico, apertura de delegaciones, expansión a Chile y UK.</li>
+        <li><strong>Gestión del riesgo:</strong> limitada; prioridad a captar negocio sin filtros estrictos de rentabilidad.</li>
+        <li><strong>Consejo "de propietarios"</strong> con fuerte influencia operativa del CEO y del socio fundador Pacheco.</li>
+        <li>Poca diferenciación entre función de gobierno y función directiva.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="fase-tag fase-2">Periodo 2023–2027</span>
+      <h3>Fase de consolidación rentable</h3>
+      <ul>
+        <li><strong>Objetivo dominante:</strong> crecer, pero de forma rentable y sostenible. "Ya no cabe crecer a cualquier precio."</li>
+        <li><strong>Nuevas prioridades:</strong> rentabilidad por proyecto/cliente, control financiero riguroso, gestión de NOF y deuda.</li>
+        <li><strong>El consejo debe ampliar su mirada al balance:</strong> endeudamiento, tesorería, coste financiero, inversiones.</li>
+        <li><strong>Riesgos organizativos:</strong> capacidad directiva y de mandos intermedios para gestionar organización de ~1.200 personas dispersas geográficamente.</li>
+        <li><strong>Chile:</strong> pasa de "inversión" a exigencia de rentabilidad adecuada en horizonte corto.</li>
+        <li><strong>Retribución variable</strong> ligada a resultados: nuevo sistema en implantación (2024).</li>
+        <li><strong>Plan estratégico formal</strong> como necesidad emergente; hasta ahora solo previsiones presupuestarias.</li>
+        <li>El consejo evoluciona hacia órgano más "ejecutivo" con visión de largo plazo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:8px;">
+    <div class="card-title">Síntesis del cambio de paradigma</div>
+    <table>
+      <thead><tr><th>Dimensión</th><th>2017–2022</th><th>2023–2027</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Foco estratégico</strong></td><td>Crecimiento de la cifra de negocio</td><td>Crecimiento rentable y sostenible</td></tr>
+        <tr><td><strong>Métrica principal</strong></td><td>Facturación / ejecución</td><td>EBITDA, margen sobre ventas, ROE, NOF</td></tr>
+        <tr><td><strong>Balance</strong></td><td>Poco atendido</td><td>Central: deuda, tesorería, financiación del circulante</td></tr>
+        <tr><td><strong>Riesgo</strong></td><td>Subordinado al crecimiento</td><td>Identificación, cobertura y gestión activa</td></tr>
+        <tr><td><strong>Clientes</strong></td><td>Decir "sí" a todo para ganar volumen</td><td>Selectividad, rentabilidad por cliente, diversificación</td></tr>
+        <tr><td><strong>Organización</strong></td><td>Adaptación reactiva al crecimiento</td><td>Formalización de procesos y procedimientos</td></tr>
+        <tr><td><strong>Consejo</strong></td><td>Informativo → consultivo</td><td>Consultivo → ejecutivo, con "luces largas"</td></tr>
+        <tr><td><strong>RRHH</strong></td><td>Contratación intensa, sin sistema de evaluación formalizado</td><td>Retribución variable ligada a resultados, evaluación de desempeño</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- ===== TAB 3: VARIABLES CRÍTICAS ===== -->
+<div id="tab-p2" class="tab-panel">
+
+  <div class="section-title">Pregunta 2: Variables críticas para el desarrollo sostenible del Proyecto Empresarial</div>
+
+  <div class="pregunta">En mayo de 2024, ¿qué aspectos o variables son críticos para un desarrollo sostenible del Proyecto Empresarial y del Negocio de AMETEL, y por tanto imprescindibles de supervisar y controlar desde el Consejo?</div>
+
+  <p class="section-intro">Se identifican cuatro ejes críticos, derivados de las tensiones estratégicas que atraviesa AMETEL en la encrucijada 2024.</p>
+
+  <details open>
+    <summary>Eje 1 — Rentabilidad del negocio (la prioridad absoluta)</summary>
+    <div class="details-body">
+      <p>El crecimiento sin rentabilidad fue el error de 2021. La empresa facturó un 34% más que en 2020 y cerró con resultado operativo prácticamente nulo. En 2022 y 2023 se recuperó (2% y 4% sobre ventas respectivamente), pero los objetivos del periodo 2023–2027 apuntan a <strong>3–5% sobre ventas y EBITDA del 8–10%</strong>.</p>
+      <ul style="margin-top:10px;">
+        <li>Rentabilidad por línea de negocio y por delegación (especialmente Chile: pérdidas 2021–2022, leve positivo 2023).</li>
+        <li>Rentabilidad por tipo de cliente y por proyecto.</li>
+        <li>Control de las tres grandes partidas de coste: aprovisionamientos y subcontrataciones (~44–45% de ventas), gastos de personal (~37–41%), gastos de estructura.</li>
+        <li>Política de cotización y defensa de precios en contratos.</li>
+        <li>Concentración de clientes: los diez principales representan el 90% de la facturación. Endesa+Iberdrola = 57%. Riesgo operativo excesivo y márgenes ajustados.</li>
+      </ul>
+      <div class="highlight-red" style="margin-top:10px;">
+        Riesgo específico: el sector es maduro y muy competitivo. Los grandes clientes (Endesa, Iberdrola, REE) son también grandes compañías multinacionales con alto poder de negociación. La rentabilidad exige selección y defensa de precios, no solo volumen.
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Eje 2 — Salud financiera y gestión del balance</summary>
+    <div class="details-body">
+      <p>El crecimiento ha consumido financiación del circulante. La deuda financiera ha crecido en los últimos tres ejercicios y los gastos financieros se han incrementado con la subida de tipos.</p>
+      <ul style="margin-top:10px;">
+        <li><strong>NOF (Necesidades Operativas de Fondos):</strong> determinadas por los plazos de cobro a clientes (plazo promedio ~133 días en 2023), pagos a proveedores, duración de proyectos y trabajos en curso. Críticas para evitar tensiones de tesorería.</li>
+        <li><strong>Deuda financiera:</strong> en 2023, deudas con entidades de crédito ~14,1M€ (corto + largo), más arrendamientos financieros ~3,6M€. Coste financiero de ~981K€ en 2023 (vs. 341K€ en 2020).</li>
+        <li><strong>Tesorería:</strong> Odilo alerta de que "ya no es tan holgada". Gestión proactiva necesaria.</li>
+        <li><strong>Financiación del crecimiento hacia 160M€ en 2027:</strong> ¿con qué recursos propios y qué capacidad de endeudamiento adicional?</li>
+        <li><strong>Delegación Chile:</strong> "en proceso de inversión". Requiere horizonte de retorno claro.</li>
+      </ul>
+      <div class="highlight" style="margin-top:10px;">
+        El consejo históricamente apenas miraba el balance. El nuevo paradigma exige que el balance sea tan central como la cuenta de resultados.
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Eje 3 — Capacidad organizativa para gestionar el crecimiento</summary>
+    <div class="details-body">
+      <p>De 250 personas en 2015 a ~1.120 en mayo 2024. Sin comité de dirección formal consolidado. Con delegaciones en media España y una sucursal en Chile.</p>
+      <ul style="margin-top:10px;">
+        <li><strong>Equipo directivo:</strong> el CEO reconoce que el despacho con el resto del equipo consume demasiado tiempo a él y al Director General. No hay comité de dirección al uso.</li>
+        <li><strong>Formalización de procedimientos:</strong> proceso en marcha para gestionar la mayor complejidad.</li>
+        <li><strong>Retribución variable ligada a resultados:</strong> proyecto en implantación en 2024, clave para alinear incentivos.</li>
+        <li><strong>Mandos intermedios:</strong> capacidad de gestión eficiente con proyectos complejos y dispersión geográfica.</li>
+        <li><strong>Sucesión y banquillo directivo:</strong> no explícitamente tratado, pero crítico con segunda generación al frente.</li>
+        <li>Gastos de personal representan el 37–41% de la cifra de negocio: ratio por encima de competidores de mayor escala (Elecnor 28%, Eiffage 24%).</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>Eje 4 — Posicionamiento estratégico y gestión de riesgos</summary>
+    <div class="details-body">
+      <p>El consejo debe desarrollar su función de "luces largas": mirar el entorno competitivo y las tendencias del sector para anticipar decisiones estratégicas.</p>
+      <ul style="margin-top:10px;">
+        <li><strong>Diversificación de clientes:</strong> reducir dependencia de Endesa e Iberdrola, impulsar medianos y pequeños clientes.</li>
+        <li><strong>Energías renovables:</strong> línea incipiente con gran potencial (6M€/7M€ en presupuesto 2024). El mercado de renovables puede ser un vector de diferenciación respecto a los competidores de mayor tamaño.</li>
+        <li><strong>Telecomunicaciones:</strong> en descenso (6M€ → 3M€ en presupuesto 2024). Revisión estratégica necesaria.</li>
+        <li><strong>Chile:</strong> ¿continuar en solitario? ¿con qué expectativas de rentabilidad y en qué plazo?</li>
+        <li><strong>Reino Unido:</strong> en stand-by post-brexit. Decisión estratégica pendiente.</li>
+        <li><strong>Riesgos operativos:</strong> sector de alta tensión con riesgo de accidentes y penalizaciones. PRL es un indicador de gobierno, no solo de RRHH.</li>
+        <li><strong>Compliance y riesgos legales/reputacionales:</strong> comité de cumplimiento normativo bajo dependencia directa del CEO.</li>
+      </ul>
+    </div>
+  </details>
+
+</div>
+
+<!-- ===== TAB 4: CUADRO DE MANDO ===== -->
+<div id="tab-p3" class="tab-panel">
+
+  <div class="section-title">Pregunta 3: Propuesta de Cuadro de Mando para el Consejo de AMETEL</div>
+
+  <div class="pregunta">¿Qué asuntos prioritarios ha de incluir en su agenda y qué tipo de indicadores (KPI) no deberían faltar en el reporting al Consejo de AMETEL, S.A.?</div>
+
+  <p class="section-intro">Propuesta estructurada en cuatro bloques temáticos, con indicadores específicos para la situación de AMETEL en 2024. Se trata de un "traje a medida", no una lista prescriptiva.</p>
+
+  <!-- BLOQUE A -->
+  <div class="kpi-cat">Bloque A — Negocio y rentabilidad</div>
+  <table>
+    <thead><tr><th>Asunto / KPI</th><th>Naturaleza</th><th>Frecuencia</th><th>Contexto AMETEL</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Ejecución total vs. presupuesto</strong> (por línea y delegación)</td><td>Cuantitativa</td><td>Trimestral</td><td>Indicador de gestión propio del sector. Permite detectar desvíos antes de que afecten al resultado.</td></tr>
+      <tr><td><strong>Resultado de explotación y margen sobre ventas</strong> (EBIT/ventas)</td><td>Cuantitativa</td><td>Trimestral</td><td>Objetivo 2027: 3–5%. En 2023: 4%. Clave para validar el nuevo paradigma.</td></tr>
+      <tr><td><strong>EBITDA y % sobre ventas</strong></td><td>Cuantitativa</td><td>Trimestral</td><td>Objetivo: 8–10%. Referencia para la capacidad de generación de caja.</td></tr>
+      <tr><td><strong>Rentabilidad por línea de negocio</strong></td><td>Cuantitativa</td><td>Semestral</td><td>Márgenes por LdN: SUB, LAT, MBT, TEL, REV, Chile. Permite decisiones de asignación de recursos.</td></tr>
+      <tr><td><strong>Cartera de obras adjudicada y pendiente de ejecutar</strong></td><td>Cuantitativa</td><td>Trimestral</td><td>Indicador forward-looking. Permite anticipar tensiones de capacidad y financiación.</td></tr>
+      <tr><td><strong>Concentración de clientes</strong> (% de los 3/10 principales)</td><td>Cuantitativa</td><td>Anual</td><td>Hoy: top-3 = 63%, top-10 = 90%. Riesgo estratégico a monitorizar.</td></tr>
+      <tr><td><strong>Avance de proyectos de renovables y Chile</strong></td><td>Cualitativa + cifras</td><td>Trimestral</td><td>Apuestas estratégicas prioritarias; requieren seguimiento específico del consejo.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- BLOQUE B -->
+  <div class="kpi-cat">Bloque B — Salud financiera y balance</div>
+  <table>
+    <thead><tr><th>Asunto / KPI</th><th>Naturaleza</th><th>Frecuencia</th><th>Contexto AMETEL</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Deuda financiera neta</strong> (corto + largo) y ratio DFN/EBITDA</td><td>Cuantitativa</td><td>Trimestral</td><td>Creciente en 2021–2023. Alarma del consejo sobre financiación del crecimiento.</td></tr>
+      <tr><td><strong>NOF sobre ventas</strong> (Clientes + Existencias – Proveedores / Ventas)</td><td>Cuantitativa</td><td>Trimestral</td><td>En 2023: ~18–24% sobre ventas. Plazos de cobro de ~133 días: muy elevados para el sector.</td></tr>
+      <tr><td><strong>Tesorería disponible y previsión de cash-flow</strong></td><td>Cuantitativa</td><td>Mensual → resumen trimestral al consejo</td><td>Odilo advierte de que ya no es tan holgada. Posibles tensiones ante el crecimiento previsto.</td></tr>
+      <tr><td><strong>Saldo de clientes y vencidos</strong> (gestión de cobros)</td><td>Cuantitativa</td><td>Trimestral</td><td>Ya presente en los órdenes del día. Clave dado el plazo de cobro del sector.</td></tr>
+      <tr><td><strong>Gastos financieros sobre EBITDA</strong></td><td>Cuantitativa</td><td>Trimestral</td><td>De 342K€ en 2020 a 981K€ en 2023. Subida de tipos agrava la tendencia.</td></tr>
+      <tr><td><strong>Ratio de solvencia y estructura del pasivo</strong></td><td>Cuantitativa</td><td>Semestral</td><td>Recursos propios / (Pasivo + RP): 28% en 2023. Referencia: sector ~22–33%.</td></tr>
+      <tr><td><strong>Posiciones bancarias y avales</strong></td><td>Cuantitativa</td><td>Trimestral</td><td>Ya incluido en los órdenes del día. Esencial para obras grandes (avales obligatorios).</td></tr>
+    </tbody>
+  </table>
+
+  <!-- BLOQUE C -->
+  <div class="kpi-cat">Bloque C — Personas y organización</div>
+  <table>
+    <thead><tr><th>Asunto / KPI</th><th>Naturaleza</th><th>Frecuencia</th><th>Contexto AMETEL</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Indicadores PRL</strong> (frecuencia, gravedad, accidentes con/sin baja)</td><td>Cuantitativa</td><td>Trimestral (ya presente)</td><td>Sector de alto riesgo. Accidente grave → penalizaciones, pérdida de homologaciones, daño reputacional.</td></tr>
+      <tr><td><strong>Evolución de plantilla</strong> (altas, bajas, rotación, temporalidad)</td><td>Cuantitativa</td><td>Trimestral</td><td>1.091 personas en 2023. De 250 en 2015. Ritmo de contratación a monitorizar vs. capacidad de integración.</td></tr>
+      <tr><td><strong>Gastos de personal sobre ventas</strong></td><td>Cuantitativa</td><td>Trimestral</td><td>37–41% frente a 24–28% de grandes competidores. Diferencial estructural ligado al modelo de baja subcontratación.</td></tr>
+      <tr><td><strong>Implantación del sistema de retribución variable</strong></td><td>Cualitativa + hitos</td><td>Semestral</td><td>Proyecto en marcha en 2024. El consejo debe hacer seguimiento del diseño y la puesta en marcha.</td></tr>
+      <tr><td><strong>Evaluación del equipo directivo de primera línea</strong></td><td>Cualitativa</td><td>Anual</td><td>El consejo no lo aborda formalmente. Necesario para la función de supervisión y el "banquillo" directivo.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- BLOQUE D -->
+  <div class="kpi-cat">Bloque D — Gobierno, riesgos y cumplimiento</div>
+  <table>
+    <thead><tr><th>Asunto / KPI</th><th>Naturaleza</th><th>Frecuencia</th><th>Contexto AMETEL</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Actualización del sistema de compliance</strong></td><td>Cualitativa</td><td>Semestral (ya presente)</td><td>Código ético y protocolo anticorrupción actualizados anualmente. Comité de cumplimiento normativo activo.</td></tr>
+      <tr><td><strong>Mapa de riesgos principales</strong> (operativos, financieros, legales, reputacionales)</td><td>Cualitativa</td><td>Anual con alertas ad-hoc</td><td>Ausente en los órdenes del día analizados. Su incorporación es una mejora prioritaria.</td></tr>
+      <tr><td><strong>Tendencias del sector y entorno competitivo</strong></td><td>Cualitativa</td><td>Anual (sesión monográfica)</td><td>Las "luces largas" que el CEO echa de menos. Renovables, digitalización, concentración del sector.</td></tr>
+      <tr><td><strong>Comparativa sectorial</strong> (vs. Elecnor, Eiffage, Cobra, Semi)</td><td>Cuantitativa</td><td>Anual</td><td>Anexo 6 del caso ya lo provee. Permite calibrar la posición relativa de AMETEL.</td></tr>
+      <tr><td><strong>Autoevaluación del Consejo</strong></td><td>Cualitativa</td><td>Anual (sesión específica)</td><td>Recomendado por CIN-13 y por las comisiones de buen gobierno. AMETEL encargó un DAFO interno en 2022–2023.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-gold" style="margin-top:18px;">
+    <strong>Principio de selección (CIN-13):</strong> el cuadro de mando no es un listado exhaustivo, sino una herramienta de síntesis que focaliza la atención sobre los aspectos <em>críticos</em> del negocio. Evitar el <em>information overload</em> es tan importante como garantizar la información suficiente.
+  </div>
+
+</div>
+
+<!-- ===== TAB 5: DINÁMICA DEL CONSEJO ===== -->
+<div id="tab-p4" class="tab-panel">
+
+  <div class="section-title">Pregunta 4: Evaluación de la dinámica del Consejo y propuestas de mejora</div>
+
+  <div class="pregunta">¿Cómo evalúas la agenda, la información que maneja y la periodicidad de reuniones del Consejo de AMETEL? ¿Qué propuestas de mejora realizarías?</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Lo que funciona bien</div>
+      <ul>
+        <li>Reuniones trimestrales formalizadas desde 2017, con orden del día estructurado y tiempos asignados.</li>
+        <li>Seguimiento sistemático de KPIs operativos (PRL, actividad, RRHH, compras) en cada consejo.</li>
+        <li>Indicadores financieros presentes: posiciones bancarias, saldo de clientes/vencidos, ratio deuda.</li>
+        <li>Seguimiento presupuestario con análisis de ejecución y rentabilidad.</li>
+        <li>Compliance en la agenda de forma recurrente.</li>
+        <li>Incorporación de asesores externos no consejeros para cuestiones específicas.</li>
+        <li>Incorporación de un consejo adicional en febrero 2024 (señal de evolución positiva).</li>
+        <li>Perfiles complementarios entre consejeros: negocio operativo, finanzas/banca, control económico, transformación digital.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Déficits identificados</div>
+      <ul>
+        <li><strong>Información tardía:</strong> se recibe con escaso tiempo previo a la reunión. El reglamento establece 5–7 días; la práctica incumple el estándar por la "costumbre" de llevar los últimos datos.</li>
+        <li><strong>Foco en el pasado:</strong> agenda dominada por el análisis de lo ocurrido, no por la prospectiva y el futuro.</li>
+        <li><strong>Sesgo operativo:</strong> la composición del consejo (CEO, socio fundador Pacheco con perfil muy operativo) arrastra las deliberaciones hacia el detalle del día a día.</li>
+        <li><strong>Ausencia de sesiones estratégicas:</strong> no hay sesiones monográficas sobre tendencias del sector, posicionamiento futuro o análisis de riesgos.</li>
+        <li><strong>Sin mapa de riesgos formal:</strong> ausente en los órdenes del día estudiados.</li>
+        <li><strong>Evaluación del equipo directivo:</strong> no abordada formalmente por el consejo.</li>
+        <li><strong>Autoevaluación del consejo:</strong> se encargó un DAFO en 2022–2023, pero no hay proceso anual sistemático de autoevaluación.</li>
+        <li><strong>Sin plan estratégico formal:</strong> las previsiones presupuestarias sustituyen al plan estratégico. Insuficiente para la nueva fase.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:28px;">Propuestas de mejora</div>
+
+  <details open>
+    <summary>1. Arquitectura de reuniones: frecuencia y tipología</summary>
+    <div class="details-body">
+      <p>El propio Odilo sugiere añadir un par de reuniones adicionales para abordar temas de largo plazo. Propuesta:</p>
+      <ul>
+        <li><strong>4 reuniones ordinarias trimestrales:</strong> manteniendo el esquema actual (seguimiento presupuestario + KPIs + finanzas).</li>
+        <li><strong>1–2 reuniones monográficas o extraordinarias:</strong> dedicadas a temas de gobierno estratégico: tendencias del sector, plan 2023–2027, análisis de posicionamiento competitivo, análisis de riesgos, evaluación del equipo directivo.</li>
+        <li><strong>1 sesión anual de autoevaluación del consejo:</strong> recomendada por CIN-13 y por el Código de Buen Gobierno. Evaluar funcionamiento, calidad de deliberaciones, adecuación de la agenda.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>2. Información: calidad, oportunidad y síntesis</summary>
+    <div class="details-body">
+      <ul>
+        <li><strong>Cumplir el reglamento:</strong> enviar la documentación con 5–7 días de antelación, sin esperar los "últimos datos". Un dato con 3 días de lag es infinitamente más útil que un dato "actualísimo" recibido horas antes de la reunión.</li>
+        <li><strong>Dossier sintetizado:</strong> diseñar un cuadro de mando estándar por reunión (1–2 páginas de KPIs clave + semáforos) que permita identificar rápidamente los puntos de atención, reservando el análisis profundo para los temas relevantes de cada sesión.</li>
+        <li><strong>Incorporar visión forward-looking:</strong> previsiones de tesorería, cartera adjudicada pendiente de ejecutar, avance de objetivos del plan 2023–2027.</li>
+        <li><strong>Información sobre el balance</strong> con la misma atención que la cuenta de resultados: evolución de la deuda, NOF, capacidad de endeudamiento residual.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>3. Agenda: equilibrio entre gestión y gobierno</summary>
+    <div class="details-body">
+      <ul>
+        <li>Introducir en la agenda recurrente un punto de <strong>revisión del mapa de riesgos</strong> (operativos, financieros, legales, reputacionales).</li>
+        <li>Dedicar tiempo en al menos una reunión anual a <strong>comparativa sectorial</strong> (ya disponible en el Anexo 6) para calibrar la posición relativa.</li>
+        <li>Incluir un punto formal de <strong>evaluación del equipo directivo</strong> al menos una vez al año, separándolo de la discusión presupuestaria.</li>
+        <li>Establecer un <strong>calendario anual de temas</strong> al inicio del ejercicio, distribuyendo los asuntos estratégicos a lo largo del año en lugar de concentrarlos en los últimos consejos.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>4. Composición y dinámica del Consejo</summary>
+    <div class="details-body">
+      <ul>
+        <li>El consejo tiene actualmente <strong>5 miembros</strong> (dentro del rango recomendado de 3–15 por el Código de Buen Gobierno), con perfiles complementarios pero todos dominicales/ejecutivos. <strong>Ausencia de consejeros independientes formales</strong>: los asesores externos no son consejeros, lo que limita su influencia.</li>
+        <li>Considerar en el próximo quinquenio (2022–2027) la incorporación de <strong>al menos un consejero independiente</strong> con experiencia en gobierno corporativo o en el sector.</li>
+        <li>El sesgo operativo del consejo (CEO + Pacheco) puede corregirse parcialmente con una mejor disciplina en la agenda: reservar los primeros puntos de cada reunión para los temas de gobierno y estrategia, y los últimos para los operativos.</li>
+        <li>El secretario del consejo (Pacheco) tiene un perfil muy operativo. Valorar si la función de secretaría no debería descansar en un perfil más orientado al gobierno (por ejemplo, el asesor jurídico externo).</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="highlight" style="margin-top:16px;">
+    <strong>Síntesis de la evaluación:</strong> el consejo de AMETEL ha hecho un camino importante de maduración entre 2017 y 2024. Las bases son sólidas. Los pasos siguientes pasan por desplazar el foco del pasado al futuro, incorporar la dimensión estratégica y de riesgos a la agenda recurrente, y resolver el problema crónico de la información tardía.
+  </div>
+
+</div>
+
+<!-- ===== TAB 6: APRENDIZAJES ===== -->
+<div id="tab-aprendizajes" class="tab-panel">
+
+  <div class="section-title">Pregunta 5: Aprendizajes para el Consejo de "tu empresa"</div>
+
+  <div class="pregunta">¿Qué aprendizajes podrías recoger del caso y de la lectura indicada para afianzar y/o mejorar la función de gobierno, supervisión y control del Consejo de Administración de "tu empresa"?</div>
+
+  <p class="section-intro">Esta última pregunta invita a trasladar el análisis a la propia empresa del participante. Los aprendizajes se organizan en torno a las tres funciones clave del consejo (CIN-13) y a las lecciones específicas del caso AMETEL.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Aprendizaje 1</div>
+      <h3>El consejo debe anticipar los cambios de paradigma</h3>
+      <p>AMETEL tardó en ajustar su agenda cuando la empresa pasó de la fase de crecimiento a la fase de rentabilidad. Un buen consejo no solo reacciona al entorno: lo anticipa. La revisión periódica de la agenda estratégica (¿qué prioridades exige esta fase vital de la empresa?) es una disciplina esencial.</p>
+      <div class="highlight" style="margin-top:10px;"><strong>Pregunta para tu empresa:</strong> ¿Está la agenda de tu consejo alineada con la fase vital actual de la empresa, o responde a la fase anterior?</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Aprendizaje 2</div>
+      <h3>Sin información oportuna y seleccionada no hay gobierno eficaz</h3>
+      <p>La costumbre de AMETEL de llevar "los últimos datos actualizados" al consejo —con el consecuente retraso en la entrega— ilustra cómo una aparente virtud (rigor en los datos) puede convertirse en un vicio que arruina la calidad de la deliberación. La información debe llegar a tiempo y en el volumen justo.</p>
+      <div class="highlight" style="margin-top:10px;"><strong>Pregunta para tu empresa:</strong> ¿Cuántos días antes de cada consejo reciben los consejeros la documentación? ¿Hay exceso o déficit de información?</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Aprendizaje 3</div>
+      <h3>El balance importa tanto como la cuenta de resultados</h3>
+      <p>Una empresa puede crecer y ganar dinero y, simultáneamente, deteriorar su salud financiera si no gestiona bien las NOF, el endeudamiento y la tesorería. AMETEL lo aprendió de la experiencia. Los consejos que solo miran la P&L sin atender al balance están gestionando con la mitad de la información.</p>
+      <div class="highlight" style="margin-top:10px;"><strong>Pregunta para tu empresa:</strong> ¿Con qué profundidad analiza tu consejo la estructura del balance, la deuda y la liquidez?</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Aprendizaje 4</div>
+      <h3>Distinguir gobierno de gestión en las reuniones</h3>
+      <p>La composición del consejo de AMETEL (con el CEO y el cofundador con perfil muy operativo) arrastra las deliberaciones hacia el día a día. Cualquier consejo con miembros ejecutivos o con amplio conocimiento operativo enfrenta este riesgo. La disciplina de agenda es la principal herramienta correctora.</p>
+      <div class="highlight" style="margin-top:10px;"><strong>Pregunta para tu empresa:</strong> En tus reuniones de consejo, ¿qué porcentaje del tiempo se dedica a temas de gobierno (rumbo, riesgos, estrategia) frente a temas de gestión (qué pasó, por qué falló X)?</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Aprendizaje 5</div>
+      <h3>El cuadro de mando es un traje a medida</h3>
+      <p>No existe un cuadro de mando universal para consejos. Los indicadores relevantes dependen del sector, del tamaño, de la fase vital de la empresa y de los riesgos específicos. El ejercicio de diseñarlo explícitamente —en lugar de dejar que se forme por inercia— es en sí mismo un acto de gobierno de alto valor.</p>
+      <div class="highlight" style="margin-top:10px;"><strong>Pregunta para tu empresa:</strong> ¿Tiene tu consejo un conjunto explícito y consensuado de KPIs que son los que "no pueden faltar" en cada reunión?</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Aprendizaje 6</div>
+      <h3>La autoevaluación del consejo no es opcional</h3>
+      <p>AMETEL encargó un DAFO sobre su propio consejo en 2022–2023: fue una señal de madurez institucional. Hacer esto de forma sistemática y periódica (al menos anualmente) es la única manera de saber si el consejo está cumpliendo su función con la calidad que la empresa necesita. Los buenos consejos se miden a sí mismos.</p>
+      <div class="highlight" style="margin-top:10px;"><strong>Pregunta para tu empresa:</strong> ¿Cuándo fue la última vez que tu consejo reflexionó formalmente sobre su propio funcionamiento?</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:8px; background: var(--azul-st); color: var(--blanco);">
+    <div style="font-family:'Source Sans 3',sans-serif; font-size:0.75rem; letter-spacing:0.10em; text-transform:uppercase; color:#a8c4e0; margin-bottom:10px;">Reflexión final</div>
+    <h3 style="color:#f0c040; font-family:'Playfair Display',serif; margin-bottom:10px;">El consejo como institución en construcción permanente</h3>
+    <p style="font-family:'Source Serif 4',serif; line-height:1.7; color:#d8e8f4;">La experiencia de AMETEL muestra que la construcción de un buen consejo es un proceso gradual, no un evento puntual. Lo que importa no es alcanzar el "consejo ideal" de un salto, sino identificar e introducir mejoras razonables, graduales y sostenidas en el tiempo. La toma de conciencia de Odilo sobre los límites actuales del consejo —y su voluntad de superarlos— es ya, en sí misma, una manifestación de buen gobierno.</p>
+  </div>
+
+</div>
+</div><!-- /content-wrap -->
+
+<footer>
+  Preparación elaborada con base en <strong>CI-77 AMETEL, S.A.</strong> y la nota técnica <strong>CIN-13 Liderazgo, Información y Control</strong><br>
+  San Telmo Business School · Programa El Gobierno de la Empresa, 2026
+</footer>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
